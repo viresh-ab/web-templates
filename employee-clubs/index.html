@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Clubs</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(15, 23, 42, 0.72);
+      --text: #e2e8f0;
+      --muted: #cbd5e1;
+      --brand: #22d3ee;
+      --accent: #8b5cf6;
+      --ok: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #020617, #0f172a 35%, #111827);
+      line-height: 1.6;
+    }
+
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.05);
+      animation: heroFade 15s infinite;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(2, 6, 23, 0.85), rgba(2, 6, 23, 0.4));
+    }
+
+    .slide:nth-child(1) { animation-delay: 0s; }
+    .slide:nth-child(2) { animation-delay: 5s; }
+    .slide:nth-child(3) { animation-delay: 10s; }
+
+    @keyframes heroFade {
+      0%, 30% { opacity: 0; transform: scale(1.08); }
+      5%, 28% { opacity: 1; transform: scale(1.02); }
+      33%, 100% { opacity: 0; transform: scale(1.08); }
+    }
+
+    .hero-content {
+      max-width: 700px;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(7px);
+      animation: floatIn .8s ease both;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.3rem); }
+    p { color: var(--muted); }
+
+    section { padding: 4.2rem 0; }
+
+    .about {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.12), rgba(30, 41, 59, 0.35));
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .club-card {
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 1.35rem;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .club-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--brand);
+      box-shadow: 0 16px 30px rgba(2, 6, 23, 0.5);
+    }
+
+    .club-card ul { margin: .6rem 0 0; padding-left: 1.2rem; }
+
+    .policy-band {
+      margin: 2rem 0 4rem;
+      padding: 2rem;
+      border-radius: 18px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: linear-gradient(100deg, rgba(34, 211, 238, 0.09), rgba(139, 92, 246, 0.14));
+    }
+
+    .btns { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1rem; }
+    .btn {
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      color: #0b1120;
+      background: linear-gradient(120deg, var(--brand), #a5f3fc);
+      padding: .75rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform .2s ease;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.secondary { background: linear-gradient(120deg, #c4b5fd, #a78bfa); }
+
+    .disclaimer { color: #94a3b8; font-size: .9rem; margin-top: .9rem; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(2, 6, 23, .8);
+      z-index: 40;
+      padding: 2rem;
+    }
+    .modal.show { display: grid; }
+    .modal-card {
+      width: min(900px, 100%);
+      height: min(80vh, 720px);
+      border-radius: 16px;
+      background: #0b1120;
+      border: 1px solid rgba(148, 163, 184, .35);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .8rem 1rem;
+      border-bottom: 1px solid rgba(148,163,184,.2);
+    }
+    iframe { width: 100%; height: 100%; border: none; }
+
+    .to-ai {
+      margin-top: 1.25rem;
+      display: inline-block;
+      color: var(--ok);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="slider" aria-hidden="true">
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=80')"></div>
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1600&q=80')"></div>
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80')"></div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <h2>Learn. Move. Connect. Grow.</h2>
+          <p>Employee Clubs at Markelytics are employee-led communities designed to foster engagement, learning, wellness, and belongingness across the organization.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="container">
+        <h2>About the Initiative</h2>
+        <p>Employee Clubs are structured, voluntary platforms that encourage collaboration beyond day-to-day roles. These clubs are governed by the Employee Clubs Policy and operate with defined leadership, cadence, and accountability.</p>
+        <p>Each club conducts a minimum of one activity per quarter and functions under a structured governance model led by a Club Chair, supported by a Co-Chair and Core Team. Participation is voluntary and subject to work prioritization and managerial approvals where required. Read More about Employee Clubs Governance &amp; Operating Policy.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container clubs-grid">
+        <article class="club-card">
+          <h3>Health &amp; Wellness</h3>
+          <p>Promoting physical health, mental wellbeing, and team bonding.</p>
+          <ul>
+            <li>Joggers Club</li>
+            <li>Trekkers Club</li>
+            <li>Sports Club</li>
+          </ul>
+        </article>
+        <article class="club-card">
+          <h3>Learning &amp; Growth</h3>
+          <p>Encouraging knowledge sharing, innovation, and professional development.</p>
+          <ul>
+            <li>Researchers Club</li>
+            <li>AI &amp; Innovation Club</li>
+            <li>Bookers Club</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <div class="container policy-band">
+      <h3>Employee Clubs Governance Policy</h3>
+      <p>This initiative is governed by the Employee Clubs Governance &amp; Operating Policy.</p>
+      <div class="btns">
+        <button class="btn" id="viewPolicy">View Policy</button>
+        <a class="btn secondary" href="policy.pdf" download>Download Policy</a>
+      </div>
+      <p class="disclaimer">For internal use only. Subject to Company policies</p>
+      <a class="to-ai" href="ai-and-innovation-club/index.html">Go to AI &amp; Innovation Club →</a>
+    </div>
+  </main>
+
+  <div class="modal" id="policyModal" role="dialog" aria-modal="true" aria-label="Employee Clubs Policy">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Employee Clubs Governance &amp; Operating Policy</strong>
+        <button class="btn secondary" id="closePolicy" type="button">Close</button>
+      </div>
+      <iframe src="policy.pdf" title="Policy PDF"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('policyModal');
+    document.getElementById('viewPolicy').addEventListener('click', () => modal.classList.add('show'));
+    document.getElementById('closePolicy').addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('show');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI & Innovation Club</title>
+  <style>
+    :root{--bg:#020617;--panel:#0f172a;--line:#334155;--brand:#22d3ee;--accent:#a78bfa;--text:#e2e8f0;--muted:#94a3b8}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at top right,#1e1b4b,#020617 45%);color:var(--text)}
+    .container{width:min(1120px,92%);margin:0 auto}
+    section{padding:4rem 0}
+    .hero{min-height:88vh;display:grid;align-items:center;background:linear-gradient(rgba(2,6,23,.7),rgba(2,6,23,.84)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1.2rem}
+    .panel{background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.28);border-radius:16px;padding:1.2rem;backdrop-filter:blur(6px);animation:rise .8s ease both}
+    .chair-img{width:100%;border-radius:14px;height:250px;object-fit:cover;border:1px solid var(--line)}
+    h1,h2,h3{margin-top:0}
+    p,li{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+    .card{background:var(--panel);border:1px solid var(--line);padding:1rem;border-radius:14px;transition:.25s}
+    .card:hover{transform:translateY(-6px);border-color:var(--brand)}
+    .band{background:linear-gradient(90deg,rgba(34,211,238,.15),rgba(167,139,250,.18));border-top:1px solid rgba(148,163,184,.2);border-bottom:1px solid rgba(148,163,184,.2)}
+    .btns{display:flex;flex-wrap:wrap;gap:.8rem}
+    .btn{display:inline-block;text-decoration:none;background:linear-gradient(120deg,var(--brand),#67e8f9);color:#0f172a;font-weight:700;padding:.74rem 1rem;border-radius:999px}
+    .btn.secondary{background:linear-gradient(120deg,var(--accent),#c4b5fd)}
+    .home-link{display:inline-block;margin-bottom:1.2rem;color:#67e8f9;text-decoration:none;font-weight:700}
+    @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <a class="home-link" href="../index.html">← Back to Employee Clubs</a>
+        <h1>AI &amp; Innovation Club</h1>
+        <div class="hero-grid">
+          <article class="panel">
+            <h2>Club Objective</h2>
+            <p>The AI &amp; Innovation Club aims to:</p>
+            <ul>
+              <li>Promote awareness and practical use of AI tools</li>
+              <li>Encourage internal innovation initiatives</li>
+              <li>Conduct demo sessions, workshops, and experimentation labs</li>
+              <li>Foster cross-functional idea exchange</li>
+            </ul>
+            <p><strong>Minimum Activity Cadence:</strong> One activity per quarter.</p>
+          </article>
+          <article class="panel">
+            <img class="chair-img" src="https://images.unsplash.com/photo-1573497019418-b400bb3ab074?auto=format&fit=crop&w=900&q=80" alt="Club Chair"/>
+            <h3>Message from the Chair:</h3>
+            <p>The AI &amp; Innovation Club is designed to explore emerging technologies, experiment with ideas, and foster a culture of innovation within Markelytics. This club provides a platform for employees to learn, share, and co-create solutions that enhance our work and thinking.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container cards">
+        <article class="card"><h3>Club Chair</h3><p>[Name]</p></article>
+        <article class="card"><h3>Co-Chair</h3><p>[Name]</p></article>
+        <article class="card"><h3>Core Team</h3><p>[Names]</p></article>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <h2>Quick Navigation</h2>
+        <div class="btns">
+          <a class="btn" href="upcoming-activities/index.html">Upcoming Activities</a>
+          <a class="btn secondary" href="completed-activities/index.html">Completed Activities</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
