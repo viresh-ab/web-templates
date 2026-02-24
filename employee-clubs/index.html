@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Clubs | Markelytics</title>
+  <style>
+    :root {
+      --bg: #212121;
+      --panel: #171717;
+      --panel-2: #2a2a2a;
+      --text: #ececec;
+      --muted: #a1a1aa;
+      --accent: #10a37f;
+      --border: #3a3a3a;
+      --assistant: #2f2f2f;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: #171717;
+      border-right: 1px solid var(--border);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .brand {
+      padding: .8rem;
+      border-radius: 10px;
+      background: #202020;
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .nav-link {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      padding: .72rem .8rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: .2s ease;
+      font-size: .94rem;
+    }
+    .nav-link:hover { background: #262626; border-color: var(--border); }
+
+    .main {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      height: 100vh;
+    }
+
+    .chat-scroll {
+      overflow: auto;
+      padding: 1.2rem 0 8rem;
+      scroll-behavior: smooth;
+    }
+
+    .chat-wrap { width: min(860px, 92%); margin: 0 auto; }
+
+    .msg {
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      animation: fade .45s ease;
+    }
+
+    .msg.user {
+      background: #1f1f1f;
+      margin-left: auto;
+      max-width: 80%;
+    }
+
+    .msg.assistant {
+      background: var(--assistant);
+      max-width: 100%;
+    }
+
+    .hero-slider {
+      margin-top: .7rem;
+      height: 260px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.03);
+      animation: slider 15s infinite;
+    }
+    .slide:nth-child(1) { animation-delay: 0s; }
+    .slide:nth-child(2) { animation-delay: 5s; }
+    .slide:nth-child(3) { animation-delay: 10s; }
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.25));
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .9rem;
+      margin-top: .7rem;
+    }
+
+    .card {
+      background: #202020;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .9rem;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #555; }
+
+    .policy {
+      background: linear-gradient(120deg, rgba(16,163,127,.2), rgba(16,163,127,.06));
+      border-color: rgba(16,163,127,.45);
+    }
+
+    .btns { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .7rem; }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: .65rem .95rem;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn.primary { background: var(--accent); color: #03130f; }
+    .btn.secondary { background: #2d2d2d; color: var(--text); border: 1px solid var(--border); }
+
+    .composer-wrap {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: .9rem 0 1rem;
+      position: sticky;
+      bottom: 0;
+    }
+    .composer {
+      width: min(860px, 92%);
+      margin: 0 auto;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: .7rem;
+      padding: .65rem;
+    }
+    textarea {
+      resize: none;
+      border: none;
+      outline: none;
+      min-height: 50px;
+      max-height: 180px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      line-height: 1.45;
+      padding: .35rem .45rem;
+    }
+
+    @keyframes slider {
+      0%, 30% { opacity: 0; }
+      5%, 28% { opacity: 1; }
+      33%, 100% { opacity: 0; }
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Employee Clubs</div>
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="ai-and-innovation-club/index.html">AI & Innovation Club</a>
+      <a class="nav-link" href="ai-and-innovation-club/upcoming-activities/index.html">Upcoming Activities</a>
+      <a class="nav-link" href="ai-and-innovation-club/completed-activities/index.html">Completed Activities</a>
+    </aside>
+
+    <section class="main">
+      <div class="chat-scroll" id="chatScroll">
+        <div class="chat-wrap" id="thread">
+          <article class="msg user">Create an Employee Clubs portal with a ChatGPT-like UI and keep the input at the bottom.</article>
+
+          <article class="msg assistant">
+            <h2>Learn. Move. Connect. Grow.</h2>
+            <p>Employee Clubs at Markelytics are employee-led communities designed to foster engagement, learning, wellness, and belongingness across the organization.</p>
+            <div class="hero-slider" aria-hidden="true">
+              <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=80')"></div>
+              <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1600&q=80')"></div>
+              <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80')"></div>
+            </div>
+          </article>
+
+          <article class="msg assistant">
+            <h3>About the Initiative</h3>
+            <p>Employee Clubs are structured, voluntary platforms that encourage collaboration beyond day-to-day roles. These clubs are governed by the Employee Clubs Policy and operate with defined leadership, cadence, and accountability.</p>
+            <p>Each club conducts a minimum of one activity per quarter and functions under a structured governance model led by a Club Chair, supported by a Co-Chair and Core Team. Participation is voluntary and subject to work prioritization and managerial approvals where required.</p>
+          </article>
+
+          <article class="msg assistant">
+            <div class="cols">
+              <div class="card">
+                <h3>Health & Wellness</h3>
+                <p>Promoting physical health, mental wellbeing, and team bonding.</p>
+                <ol>
+                  <li>Joggers Club</li>
+                  <li>Trekkers Club</li>
+                  <li>Sports Club</li>
+                </ol>
+              </div>
+              <div class="card">
+                <h3>Learning & Growth</h3>
+                <p>Encouraging knowledge sharing, innovation, and professional development.</p>
+                <ol>
+                  <li>Researchers Club</li>
+                  <li>AI & Innovation Club</li>
+                  <li>Bookers Club</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <article class="msg assistant policy">
+            <h3>Employee Clubs Governance Policy</h3>
+            <p>This initiative is governed by the Employee Clubs Governance & Operating Policy.</p>
+            <div class="btns">
+              <button class="btn primary" id="viewPolicy" type="button">View Policy</button>
+              <a class="btn secondary" href="policy.pdf" download>Download Policy</a>
+              <a class="btn secondary" href="ai-and-innovation-club/index.html">Open AI & Innovation Club</a>
+            </div>
+            <small>For internal use only. Subject to Company policies.</small>
+          </article>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="prompt" placeholder="Message Employee Clubs Assistant..." aria-label="Message input"></textarea>
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="policyModal" role="dialog" aria-modal="true" aria-label="Employee Clubs Policy" style="position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;padding:1rem;">
+    <div style="width:min(900px,100%);height:min(84vh,720px);background:#111;border:1px solid #404040;border-radius:12px;display:grid;grid-template-rows:auto 1fr;overflow:hidden;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid #333;">
+        <strong>Employee Clubs Governance & Operating Policy</strong>
+        <button class="btn secondary" id="closePolicy" type="button">Close</button>
+      </div>
+      <iframe src="policy.pdf" style="border:none;width:100%;height:100%;"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('policyModal');
+    document.getElementById('viewPolicy').addEventListener('click', () => modal.style.display = 'grid');
+    document.getElementById('closePolicy').addEventListener('click', () => modal.style.display = 'none');
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+    const chatForm = document.getElementById('chatForm');
+    const prompt = document.getElementById('prompt');
+    const thread = document.getElementById('thread');
+    const chatScroll = document.getElementById('chatScroll');
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = prompt.value.trim();
+      if (!text) return;
+
+      const user = document.createElement('article');
+      user.className = 'msg user';
+      user.textContent = text;
+      thread.appendChild(user);
+
+      const assistant = document.createElement('article');
+      assistant.className = 'msg assistant';
+      assistant.innerHTML = '<p>Thanks! Your message is visible and the text area stays fixed at the bottom, so results remain in view.</p>';
+      thread.appendChild(assistant);
+
+      prompt.value = '';
+      chatScroll.scrollTop = chatScroll.scrollHeight;
+    });
+  </script>
+</body>
+</html>
